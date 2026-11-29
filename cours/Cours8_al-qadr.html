@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours 8 – Sourate Al-Qadr (la destinée)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap">
+<style>
+:root{--bg:#f4f2ea;--card:#fff;--text:#2b2b2b;--muted:#6b6b6b;--line:#d9d4c4;--acc:#1f9e89;--hl:#c4462f;
+--r6:#b00000;--r4:#ff0000;--o:#ff8c00;--y:#c9a227;--g:#1e9e2e;--s:#9a9a9a;--t:#4153c4;--q:#2ea8ff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1d1b;--card:#272725;--text:#eeeae0;--muted:#a8a496;--line:#47453d;--acc:#3fcdb6;--hl:#ff8a6b;
+--r6:#ff4d4d;--r4:#ff5555;--o:#ffa733;--y:#e0b94a;--g:#4cd864;--s:#9a9a9a;--t:#8c9cff;--q:#5cc0ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 14px 40px;background:var(--bg);color:var(--text);font-family:Georgia,serif;line-height:1.55}
+main{max-width:760px;margin:0 auto}
+a.back{color:var(--acc);text-decoration:none;font-size:.9rem}
+h1{margin:8px 0 2px;font-weight:normal;font-size:1.7rem}
+.sub{color:var(--muted);margin:0 0 18px;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+section{background:var(--card);border-radius:8px;border-left:8px solid var(--acc);padding:6px 18px 14px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h2{font-size:1.15rem;margin:12px 0 4px;color:var(--acc);font-variant:small-caps;letter-spacing:.05em}
+h2 small{color:var(--muted);font-weight:normal;font-size:.8rem;letter-spacing:0}
+h3{font-size:1rem;margin:16px 0 4px;color:var(--hl);font-weight:normal;letter-spacing:.08em}
+p{margin:6px 0}
+ul{list-style:none;padding:0;margin:4px 0}
+li{padding-left:22px;position:relative;margin:5px 0}
+li::before{content:"▣";position:absolute;left:0;color:var(--acc);font-size:.8rem;top:.2em}
+.v{border-left:4px solid var(--acc);padding-left:10px;margin:8px 0}
+.v b{color:var(--hl);font-weight:normal}
+.ar{font-family:"Amiri Quran","Amiri","Scheherazade New","Traditional Arabic",serif;direction:rtl;text-align:center;font-size:1.7rem;line-height:2.3}
+.ar.sm{font-size:1.35rem;line-height:2}
+.ar i{font-style:normal}
+i.r6{color:var(--r6)}i.r4{color:var(--r4)}i.o{color:var(--o)}i.y{color:var(--y)}i.g{color:var(--g)}i.s{color:var(--s)}i.t{color:var(--t)}i.q{color:var(--q)}
+i.n{display:inline-block;color:var(--hl);font-size:1rem;border:1.5px solid var(--hl);border-radius:50%;min-width:1.7em;height:1.7em;line-height:1.6em;text-align:center;margin:0 4px;font-family:Amiri,serif}
+.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 12px;font-size:.85rem}
+.arl{font-family:"Amiri",serif;font-weight:normal;direction:rtl;display:block;font-size:1.05rem}
+.leg span::before{content:"●";margin-right:6px}
+.leg .l1::before{color:var(--r6)}.leg .l2::before{color:var(--r4)}.leg .l3::before{color:var(--o)}.leg .l4::before{color:var(--y)}.leg .l5::before{color:var(--g)}.leg .l6::before{color:var(--s)}.leg .l7::before{color:var(--t)}.leg .l8::before{color:var(--q)}
+.ref{color:var(--muted);font-size:.85rem}
+.tbd{color:var(--muted);font-style:italic}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.opts span{border:1px solid var(--line);padding:6px 12px;border-radius:4px}
+.lines p{border-bottom:1px dotted var(--muted);height:1.9em;margin:4px 0}
+.lines p::before{content:"⊙ ";color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+td,th{border:1px solid var(--line);padding:8px;height:2.4em;text-align:center;font-weight:normal}
+.mots{text-align:center;color:var(--muted)}
+.pres{background:var(--bg);border-radius:6px;padding:6px 12px;margin:8px 0}
+.verse{border-top:1px solid var(--line);padding:6px 0 10px;margin-top:10px}
+.vl{margin:0;color:var(--hl);letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+.verse .ar{font-size:1.6rem;line-height:2.2}
+.fr{border-left:4px solid var(--acc);padding-left:10px;margin:4px 0 8px}
+.fr b{color:var(--hl);font-weight:normal}
+.expl{background:var(--bg);border-left:4px solid var(--hl);border-radius:6px;padding:4px 14px 8px}
+.expl h4{margin:4px 0;color:var(--hl);font-weight:normal;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+.expl li::before{color:var(--hl)}
+.key{background:var(--card);border-radius:6px;padding:8px 12px;font-weight:bold}
+section.moeurs{--acc:#c2398a;--hl:#c2398a;background:color-mix(in srgb,#c2398a 8%,var(--card))}
+@media (prefers-color-scheme:dark){section.moeurs{--acc:#ff7ac0;--hl:#ff7ac0}}
+html{scroll-behavior:smooth}
+section,.verse{scroll-margin-top:12px}
+.toc{background:var(--card);border-radius:8px;border-left:8px solid var(--hl);padding:4px 18px 10px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.toc h2{color:var(--hl)}
+.toc a{color:var(--acc)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin:8px 0 24px}
+.nav2 a{color:var(--acc);text-decoration:none;font-weight:bold}
+
+:root{--acc:#7a4fbf}
+@media (prefers-color-scheme:dark){:root{--acc:#b79cff}}
+.ar.pl{font-size:1.9rem;line-height:2.4}
+.cit{border-right:4px solid var(--acc)}
+section.doctrine{--acc:#1f9e89;--hl:#1f9e89;background:color-mix(in srgb,#1f9e89 8%,var(--card))}
+@media (prefers-color-scheme:dark){section.doctrine{--acc:#3fcdb6;--hl:#3fcdb6}}
+.sub3{color:var(--acc);font-size:.95rem;margin-top:18px}
+.ang{border-top:1px solid var(--line);padding:4px 0 8px;margin-top:8px}
+.ang h4{margin:6px 0 2px;font-weight:normal;font-size:1.05rem}
+.arn{font-family:Amiri,serif;color:var(--acc);font-size:1.3rem;margin-left:8px}
+.rsm{margin:0 0 4px;font-size:1.2rem;text-align:right}
+.vfr{margin:0 0 6px;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="sommaire.html">← Sommaire</a>
+<h1>Sourate Al-Qadr (la destinée)</h1>
+<p class="sub">Septième unité · Cours 8</p>
+
+<nav class="toc"><h2>Sommaire – Cours 8</h2>
+<ul>
+<li>La sourate en entier, lecture de Hafs (<a href="#texte">voir</a>)</li>
+<li>Verset par verset, avec explications (<a href="#v1">voir</a>)</li>
+<li>Laylat al-Qadr, la nuit du destin (<a href="#laylat">voir</a>)</li>
+<li>Doctrine : croire aux Anges (<a href="#anges">voir</a>)</li>
+<li>Mœurs islamiques : la conduite à adopter quand on fait le Jeûne (<a href="#jeune">voir</a>)</li>
+</ul></nav>
+
+<section id="texte">
+<h2>La sourate Al-Qadr</h2>
+<p class="pres"><b>Sourate n° 97</b> · 6 versets · Makkia (révélée à La Mecque)<br><span class="ref">6 versets selon le comptage de La Mecque ; la lecture de Hafs, utilisée dans ce cours, en compte 5.</span></p>
+<div class="ar pl">
+<div>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+<div>إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ <i class="n">١</i></div>
+<div>وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ <i class="n">٢</i></div>
+<div>لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ <i class="n">٣</i></div>
+<div>تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ <i class="n">٤</i></div>
+<div>سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ <i class="n">٥</i></div>
+</div>
+</section>
+
+<section id="versets">
+<h2>Verset par verset</h2>
+<div class="verse" id="v1"><p class="vl">Versets 1 et 2</p><div class="ar">إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ <i class="n">١</i></div><div class="ar">وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ <i class="n">٢</i></div><div class="fr"><b>[1]</b> Nous l’avons certes fait descendre (le Coran) pendant la nuit d’Al-Qadr.<br><b>[2]</b> Et qui te dira ce qu’est la nuit d’Al-Qadr ?</div><div class="expl"><h4>Explication</h4><ul><li>Allah a commencé la révélation du Coran au Prophète ﷺ lors du <b>Ramadan</b> (sourate Al-Alaq).</li><li>Puis il a continué pendant <b>23 ans</b> la révélation des autres sourates.</li></ul></div></div>
+<div class="verse" id="v3"><p class="vl">Verset 3</p><div class="ar">لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ <i class="n">٣</i></div><div class="fr"><b>[3]</b> La nuit d’Al-Qadr est meilleure que mille mois.</div><div class="expl"><h4>Explication</h4><ul><li>La valeur de cette nuit est meilleure que <b>1000 mois (83 ans)</b>.</li><li>Si quelqu’un a réussi à prier, par exemple, 40 nuits de destin,</li><li>c’est comme s’il avait prié pendant <b>40 × 83 ans = 3320 ans</b> en train de prier.</li></ul></div></div>
+<div class="verse" id="v4"><p class="vl">Versets 4 et 5</p><div class="ar">تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ <i class="n">٤</i></div><div class="ar">سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ <i class="n">٥</i></div><div class="fr"><b>[4]</b> Durant celle-ci descendent les Anges ainsi que l’Esprit, par permission de leur Seigneur pour tout ordre.<br><b>[5]</b> Elle est paix et salut jusqu’à l’aube.</div><div class="expl"><h4>Explication</h4><ul><li>L’Esprit : c’est l’ange <b>Jibril</b>.</li><li>Les <b>anges</b> descendent sur terre et ils sont extrêmement nombreux.</li><li>Ils font des <b>invocations</b> pour les croyants, disent « <b>Amine</b> » aux invocations des croyants, répandent la bénédiction sur eux, …</li></ul></div></div>
+</section>
+
+<section id="laylat">
+<h2>Cours <small>– Laylat al-Qadr (la nuit du destin)</small></h2>
+<ul>
+<li>La nuit de la destinée fait partie des <b>10 jours du Ramadan</b>.</li>
+<li><b>Ibn al-Qayyim</b> : « Si la nuit du destin avait été une seule nuit durant l’année, je me serais levé pour chaque nuit afin de la rechercher ; alors que dire si elle concerne uniquement les 10 dernières nuits (de Ramadan). »</li>
+</ul>
+<div class="ar sm cit">قال ابن القيم رحمه الله: «لو كانت ليلة القدر بالسنة ليلة واحدة لقمت السنة حتى أدركها.. فما بالك بعشر ليال!»</div>
+<p class="ref">Citation d’après l’image du cours.</p>
+<h3>Je comprends le sens des versets</h3>
+<ul><li>Durant cette nuit, Dieu ne décide que ce qui procure le bien et la paix aux croyants.</li></ul>
+<h3>J’apprends</h3>
+<ul><li>J’aime la nuit du Destin pour les bienfaits et les bénédictions qu’elle apporte.</li></ul>
+<h3>J’enrichis mes connaissances</h3>
+<div class="ar sm">قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «مَنْ قَامَ لَيْلَةَ الْقَدْرِ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ»</div>
+<p>Le Messager de Dieu ﷺ a dit : <b>Celui qui, dans la nuit du Destin, accomplit des Prières avec foi et dans l’espoir d’être récompensé, se verra pardonner toutes ses fautes passées</b></p>
+</section>
+
+<section class="doctrine" id="anges">
+<h2>Doctrine <small>– Croire aux Anges</small></h2>
+<h3>Je retiens</h3>
+<div class="ar sm">قَالَ اللَّهُ تَعَالَىٰ: ﴿وَٱلْمَلَٰٓئِكَةُ يُسَبِّحُونَ بِحَمْدِ رَبِّهِمْ وَيَسْتَغْفِرُونَ لِمَن فِى ٱلْأَرْضِ﴾ <span class="ref">(الشورى – 5)</span></div>
+<p>Dieu (<i>Gloire à Lui</i>) a dit : <b>Les Anges célèbrent les louanges de leur Seigneur et implorent Son pardon pour ceux qui sont sur la terre</b> <span class="ref">Coran, sourate n° 42, verset n° 5</span></p>
+<h3>Je comprends</h3>
+<ul>
+<li>Croire aux Anges est le deuxième article de la foi.</li>
+<li>Le musulman ne voit pas les Anges, mais il croit en leur existence.</li>
+<li>Dieu a créé les Anges à partir de la lumière.</li>
+<li>Les Anges ne désobéissent jamais à Dieu.</li>
+<li>Les Anges ne dorment ni ne mangent.</li></ul>
+<h3>Noms des Anges les plus célèbres</h3>
+<ul>
+<li><b>Gabriel (Jibril ou Jibrâ’il) :</b> l’ange qui a transmis la révélation du Coran au Prophète Mohamed ﷺ.</li>
+<li><b>Michael (Mîkâ’îl).</b></li>
+<li><b>L’ange de la Mort.</b></li></ul>
+<h3>Les Anges dans le Coran</h3>
+<p class="ref">Résumé d’après le texte fourni. Les versets sont en graphie Hafs ; la traduction française est donnée pour le sens.</p>
+<h3 class="sub3">Anges cités par leur nom dans le Coran</h3>
+<div class="ang"><h4>Jibril (Gabriel) <span class="arn">جبريل</span></h4><p>L’ange chargé de la révélation. Il est cité par son nom dans le Coran et aussi sous le nom d’« l’Esprit ». Il transmet la révélation aux prophètes et messagers, et jouit d’un rang élevé auprès de Dieu.</p><p class="ar sm rsm">الملك المتكفل بالوحي</p><div class="ar sm">مَن كَانَ عَدُوًّا لِّلَّهِ وَمَلَٰٓئِكَتِهِۦ وَرُسُلِهِۦ وَجِبْرِيلَ … <span class="ref">(البقرة – 98)</span></div><p class="vfr">« Quiconque est ennemi de Dieu, de Ses Anges, de Ses Messagers, de Gabriel … »</p><div class="ar sm">عَلَّمَهُۥ شَدِيدُ ٱلْقُوَىٰ <i class="n">٥</i> ذُو مِرَّةٍ فَٱسْتَوَىٰ <i class="n">٦</i> <span class="ref">(النجم – 5-6)</span></div><p class="vfr">Dieu décrit Gabriel : puissant et plein de vigueur.</p><div class="ar sm">مُّطَاعٍ ثَمَّ أَمِينٍ <span class="ref">(التكوير – 21)</span></div><p class="vfr">« Obéi là-haut, et digne de confiance. »</p></div><div class="ang"><h4>Mikaël <span class="arn">ميكائيل</span></h4><p>Cité dans le Coran sous le nom de « Mikâl ». Chargé de la pluie et de la végétation (selon Ibn Kathir).</p><p class="ar sm rsm">الملك الموكل بالمطر والنبات</p><div class="ar sm">… وَجِبْرِيلَ وَمِيكَىٰلَ <span class="ref">(البقرة – 98)</span></div><p class="vfr">« … de Gabriel et de Mikaël … »</p></div><div class="ang"><h4>Mâlik <span class="arn">مالك</span></h4><p>Le gardien de l’Enfer. Son nom est cité dans le Coran.</p><p class="ar sm rsm">خازن النار</p><div class="ar sm">وَنَادَوْا۟ يَٰمَٰلِكُ لِيَقْضِ عَلَيْنَا رَبُّكَ ۖ قَالَ إِنَّكُم مَّٰكِثُونَ <span class="ref">(الزخرف – 77)</span></div><p class="vfr">« Ils appelleront : “Ô Mâlik ! Que ton Seigneur nous achève !” Il dira : “Vous êtes là pour y demeurer.” »</p></div><div class="ang"><h4>Hârût et Mârût <span class="arn">هاروت وماروت</span></h4><p>Deux anges cités dans le Coran, envoyés à Babylone. Ils enseignaient la magie comme une épreuve, en avertissant qu’elle est une tentation (fitna).</p><p class="ar sm rsm">ملكان نزلا ببابل</p><div class="ar sm">وَمَآ أُنزِلَ عَلَى ٱلْمَلَكَيْنِ بِبَابِلَ هَٰرُوتَ وَمَٰرُوتَ <span class="ref">(البقرة – 102)</span></div><p class="vfr">« … ce qui avait été révélé aux deux anges à Babylone, Hârût et Mârût … »</p></div>
+<h3 class="sub3">Anges cités par leur fonction dans le Coran</h3>
+<div class="ang"><h4>L’ange de la mort <span class="arn">ملك الموت</span></h4><p>Chargé de reprendre les âmes. Le Coran et la Sunna le désignent par ce titre, sans citer de nom propre.</p><p class="ar sm rsm">الملك الموكل بنزع أرواح العباد</p><div class="ar sm">قُلْ يَتَوَفَّىٰكُم مَّلَكُ ٱلْمَوْتِ ٱلَّذِى وُكِّلَ بِكُمْ ثُمَّ إِلَىٰ رَبِّكُمْ تُرْجَعُونَ <span class="ref">(السجدة – 11)</span></div><p class="vfr">« Dis : “L’ange de la mort, qui est chargé de vous, vous rappellera, puis vers votre Seigneur vous serez ramenés.” »</p></div><div class="ang"><h4>Les porteurs du Trône <span class="arn">حملة العرش</span></h4><p>Des anges chargés de porter le Trône ; ils sont huit.</p><p class="ar sm rsm">ملائكة موكلون بحمل العرش وعددهم ثمانية</p><div class="ar sm">وَٱلْمَلَكُ عَلَىٰٓ أَرْجَآئِهَا ۚ وَيَحْمِلُ عَرْشَ رَبِّكَ فَوْقَهُمْ يَوْمَئِذٍ ثَمَٰنِيَةٌ <span class="ref">(الحاقة – 17)</span></div><p class="vfr">« Les anges seront sur ses bords, et ce jour-là huit porteront au-dessus d’eux le Trône de ton Seigneur. »</p></div><div class="ang"><h4>Les Zabâniya <span class="arn">الزبانية</span></h4><p>Les gardiens de l’Enfer, au nombre de dix-neuf.</p><p class="ar sm rsm">خزنة جهنم وعددهم تسعة عشر</p><div class="ar sm">سَنَدْعُ ٱلزَّبَانِيَةَ <span class="ref">(العلق – 18)</span></div><p class="vfr">« Nous appellerons les Zabâniya (gardiens de l’Enfer). »</p><div class="ar sm">عَلَيْهَا تِسْعَةَ عَشَرَ <span class="ref">(المدثر – 30)</span></div><p class="vfr">« Sur elle, il y a dix-neuf [gardiens]. »</p></div>
+<h3>Je retiens</h3>
+<p>Je suis musulman, donc je crois aux Anges en tant que créatures qui n’agissent que sur les ordres de Dieu.</p>
+<h3>J’enrichis mes connaissances</h3>
+<div class="ar sm">قَالَ اللَّهُ تَعَالَىٰ: ﴿لَّا يَعْصُونَ ٱللَّهَ مَآ أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ﴾ <span class="ref">(التحريم – 6)</span></div>
+<p>Dieu (<i>Gloire à Lui</i>) a dit : <b>Ils (les Anges) ne désobéissent jamais à Dieu en ce qu’Il leur commande et exécutent ce qui leur est ordonné</b> <span class="ref">Coran, sourate n° 66, verset n° 6</span></p>
+</section>
+
+<section class="moeurs" id="jeune">
+<h2>Mœurs islamiques <small>– La conduite à adopter quand on fait le Jeûne</small></h2>
+<h3>Je retiens</h3>
+<div class="ar sm">قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «إِذَا كَانَ يَوْمُ صَوْمِ أَحَدِكُمْ، فَلَا يَرْفُثْ وَلَا يَصْخَبْ، وَإِنْ سَابَّهُ أَحَدٌ أَوْ قَاتَلَهُ، فَلْيَقُلْ: إِنِّي امْرُؤٌ صَائِمٌ»</div>
+<p>Le Messager de Dieu ﷺ a dit : <b>Quand l’un d’entre vous observe le Jeûne, qu’il s’abstienne, ce jour-là, de proférer des obscénités et de vociférer. Si, toutefois, quelqu’un l’insulte ou l’agresse, qu’il [se] dise : « J’observe le Jeûne ! »</b></p>
+<h3>Je comprends le vocabulaire</h3>
+<ul>
+<li><b>Proférer des obscénités :</b> prononcer des propos obscènes, des mots grossiers.</li>
+<li><b>Vociférer :</b> parler en criant et avec colère.</li></ul>
+<h3>Je comprends le sens du hadith</h3>
+<p>Le Jeûne est un acte d’adoration. En l’observant, le musulman doit aussi observer les règles de conduite suivantes :</p>
+<ul>
+<li>Éviter de commettre tout ce qui annule le Jeûne.</li>
+<li>S’abstenir du mensonge et des insultes, et ne prononcer que des bonnes paroles.</li>
+<li>Respecter les autres et n’agresser personne.</li>
+<li>Répondre de manière gentille à celui qui l’insulte ou l’agresse.</li></ul>
+<h3>J’apprends</h3>
+<ul>
+<li>Je fais le Jeûne en espérant la récompense de la part de Dieu.</li>
+<li>Mon Jeûne n’est plus valable si j’agresse les autres ou que je les insulte.</li></ul>
+</section>
+</main>
+</body>
+</html>
