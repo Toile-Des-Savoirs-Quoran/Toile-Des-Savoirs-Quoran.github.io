@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Lecture · Toile des Savoirs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap">
+<style>
+:root{--bg:#f5f1e8;--card:#fff;--tx:#1f2a24;--mut:#66726b;--pri:#1f6b4a;--prit:#fff;--bd:#e3ddcf;--red:#b3392f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#121815;--card:#1b231e;--tx:#e8ede9;--mut:#9aa8a0;--pri:#4cb487;--prit:#08140e;--bd:#2c3831;--red:#e07a70;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:640px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:18px;margin:6px 0 10px}
+a{color:var(--pri);text-decoration:none}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;cursor:pointer}
+button.on,button.pri{background:var(--pri);color:var(--prit);border-color:var(--pri)}
+button.rec{background:var(--red);color:#fff;border-color:var(--red)}
+button:disabled{opacity:.5}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:4px 0 10px}
+input[type=checkbox]{width:auto;margin:3px 8px 0 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+label{font-size:13px;color:var(--mut)}
+#txt{height:46vh;overflow-y:auto;direction:rtl;text-align:center;font-family:'Amiri Quran','Traditional Arabic',serif;font-size:34px;line-height:2.3;padding:10px;background:var(--card);border:1px solid var(--bd);border-radius:14px}
+.num{font-size:.55em;color:var(--pri);margin-inline-end:.4em}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.row>*{flex:1}
+audio{width:100%;margin:6px 0}
+.mut{color:var(--mut);font-size:13px}
+.hide{display:none}
+.chk{display:flex;align-items:flex-start;font-size:14px;color:var(--tx)}
+</style>
+</head>
+<body>
+<main>
+<p style="margin:6px 0"><a href="index.html#accueil">← Retour à Toile des Savoirs</a></p>
+<h1>🎙️ Lecture</h1>
+<div class="tabs"><button id="tE" class="on">Élève</button><button id="tT">Enseignant</button></div>
+
+<section id="vE">
+  <div class="card">
+    <label>Prénom de l’élève</label>
+    <input id="nom" placeholder="Ex. : Yasmine" maxlength="40" autocomplete="off">
+    <label>Lecture à faire</label>
+    <select id="sel"></select>
+    <p class="mut" id="src"></p>
+  </div>
+  <div id="txt"></div>
+  <div class="row">
+    <button id="bNext" class="pri">Verset suivant ➜</button>
+    <button id="bScroll">▶ Auto</button>
+    <button id="bReset" title="Recommencer">↺</button>
+  </div>
+  <div class="row">
+    <label>Secondes par verset en mode Auto
+      <select id="vit"><option>3</option><option>6</option><option selected>10</option><option>15</option><option>20</option></select></label>
+  </div>
+  <div class="row"><button id="bRec" class="rec">🎙️ Enregistrer</button></div>
+  <div id="prev" class="card hide">
+    <audio id="pa" controls></audio>
+    <label class="chk"><input type="checkbox" id="ok"><span>Mes parents sont d’accord pour que mon enregistrement soit envoyé à l’enseignant.</span></label>
+    <div class="row"><button id="bSave" class="pri">Envoyer à l’enseignant</button><button id="bDel">Refaire</button></div>
+  </div>
+  <p id="msgE" class="mut"></p>
+</section>
+
+<section id="vT" class="hide">
+  <div id="login" class="card">
+    <label>Email</label><input id="em" type="email" autocomplete="username">
+    <label>Mot de passe</label><input id="pw" type="password" autocomplete="current-password">
+    <button id="bLog" class="pri" style="width:100%">Se connecter</button>
+    <p id="msgL" class="mut"></p>
+  </div>
+  <div id="espace" class="hide">
+    <div class="row"><button id="bRef">↻ Actualiser</button><button id="bOut">Se déconnecter</button></div>
+    <div id="liste"></div>
+  </div>
+</section>
+</main>
+
+<script>
+const SB_URL='https://mvpwajnrlychozngadvg.supabase.co';
+const SB_KEY='sb_publishable__vmIJAj4LHuz8PQ1N0_GIg_hiGOas7M';
+const $=id=>document.getElementById(id);
+
+/* ===== À MODIFIER PAR L’ENSEIGNANT =====
+   Une ligne par lecture. sourate : numéro de la sourate ; de / a : premier et dernier verset.
+   decoupe : 0 = un verset à la fois ; 4 = par groupes de 4 mots ; 1 = mot par mot.
+   id : mot sans espace, utilisable dans un lien (lecture.html?l=ayat-al-kursi) */
+const LECTURES=[
+ {id:'ayat-al-kursi',titre:'Ayat Al-Kursi (Al-Baqara 255)',sourate:2,de:255,a:255,decoupe:4}
+];
+/* ========================================= */
+
+const sel=$('sel');
+LECTURES.forEach(l=>{const o=document.createElement('option');o.value=l.id;o.textContent=l.titre;sel.appendChild(o)});
+const qs=new URLSearchParams(location.search).get('l');
+if(LECTURES.some(l=>l.id===qs))sel.value=qs;
+const cur=()=>LECTURES.find(l=>l.id===sel.value)||LECTURES[0];
+
+let vs=[],idx=0,tm=null;
+async function charger(){
+  const L=cur();const box=$('txt');vs=[];stopAuto();box.innerHTML='<div style="font-family:system-ui;font-size:16px;direction:ltr;color:var(--mut)">Chargement…</div>';
+  try{
+    const API='https://api.alquran.cloud/v1/';
+    let ay=null,err='';
+    try{
+      const r=await fetch(API+'surah/'+L.sourate+'/quran-uthmani');
+      const j=await r.json();
+      if(!j.data||!j.data.ayahs)throw new Error('réponse '+r.status);
+      ay=j.data.ayahs.filter(x=>x.numberInSurah>=L.de&&x.numberInSurah<=L.a).map(x=>({k:x.numberInSurah,t:x.text}));
+    }catch(e1){
+      err=e1.message;
+      const ks=[];for(let k=L.de;k<=L.a;k++)ks.push(k);
+      ay=await Promise.all(ks.map(async k=>{
+        const r=await fetch(API+'ayah/'+L.sourate+':'+k+'/quran-uthmani');
+        const j=await r.json();if(!j.data)throw new Error('réponse '+r.status);
+        return {k,t:j.data.text};
+      }));
+    }
+    if(!ay.length)throw new Error('aucun verset trouvé');
+    const res=ay.map(({k,t})=>{
+      t=t.trim();
+      if(k===1&&L.sourate!==1&&L.sourate!==9&&t.startsWith('بِسْمِ'))t=t.split(/\s+/).slice(4).join(' ');
+      return {k,t};
+    });
+    box.innerHTML='';
+    res.forEach(({k,t})=>{
+      const mots=t.split(/\s+/);const n=L.decoupe>0?L.decoupe:mots.length;
+      for(let i=0;i<mots.length;i+=n){
+        const sp=document.createElement('span');sp.dataset.d=L.decoupe>0?'inline':'block';
+        sp.append(document.createTextNode(mots.slice(i,i+n).join(' ')+' '));
+        if(i+n>=mots.length){const nm=document.createElement('span');nm.className='num';nm.textContent=k.toLocaleString('ar-EG')+' ';sp.appendChild(nm)}
+        vs.push(sp);box.appendChild(sp);
+      }
+    });
+    razVerses();
+    $('src').textContent='Texte : API Al Quran Cloud (Uthmani).';
+  }catch(e){
+    box.innerHTML='<div style="font-family:system-ui;font-size:16px;direction:ltr;color:var(--mut)">Le texte n’a pas pu être chargé. Vérifiez la connexion. <small>('+(e&&e.message||e)+')</small></div>';$('src').textContent='';
+  }
+}
+sel.onchange=charger;charger();
+
+/* Affichage progressif */
+function stopAuto(){if(tm){clearInterval(tm);tm=null}$('bScroll').textContent='▶ Auto'}
+function suivant(){
+  if(idx<vs.length){vs[idx].style.display=vs[idx].dataset.d;vs[idx].scrollIntoView({behavior:'smooth',block:'nearest'});idx++}
+  if(idx>=vs.length)stopAuto();
+}
+function razVerses(){stopAuto();idx=0;vs.forEach(x=>x.style.display='none');$('txt').scrollTop=0;suivant()}
+$('bNext').onclick=suivant;$('bReset').onclick=razVerses;
+$('bScroll').onclick=()=>{
+  if(tm){stopAuto();return}
+  if(idx>=vs.length)razVerses();
+  $('bScroll').textContent='⏸ Pause';tm=setInterval(suivant,+$('vit').value*1000);
+};
+$('vit').onchange=()=>{if(tm){clearInterval(tm);tm=setInterval(suivant,+$('vit').value*1000)}};
+
+/* Enregistrement */
+let mr=null,chunks=[],blob=null;
+$('bRec').onclick=async()=>{
+  if(mr&&mr.state==='recording'){mr.stop();return}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mime=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
+    mr=new MediaRecorder(st,mime?{mimeType:mime}:undefined);chunks=[];
+    mr.ondataavailable=e=>chunks.push(e.data);
+    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());
+      blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+      $('pa').src=URL.createObjectURL(blob);$('prev').classList.remove('hide');
+      $('bRec').textContent='🎙️ Enregistrer';stopAuto()};
+    mr.start();$('bRec').textContent='⏹ Arrêter';
+    $('msgE').textContent='';$('prev').classList.add('hide');
+  }catch(e){$('msgE').textContent='Micro inaccessible. Autorisez-le dans le navigateur.'}
+};
+$('bDel').onclick=()=>{blob=null;$('prev').classList.add('hide')};
+
+/* Envoi vers Supabase */
+$('bSave').onclick=async()=>{
+  const nom=$('nom').value.trim();const m=$('msgE');
+  if(!nom){m.textContent='Entre d’abord ton prénom.';return}
+  if(!$('ok').checked){m.textContent='Coche la case d’accord des parents.';return}
+  if(!blob)return;
+  $('bSave').disabled=true;m.textContent='Envoi en cours…';
+  try{
+    const type=blob.type.split(';')[0];
+    const ext=type.includes('mp4')?'m4a':'webm';
+    const path=crypto.randomUUID()+'.'+ext;
+    let r=await fetch(SB_URL+'/storage/v1/object/audios/'+path,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':type},body:blob});
+    if(!r.ok)throw new Error('audio '+r.status);
+    r=await fetch(SB_URL+'/rest/v1/recordings',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({student:nom,surah:cur().sourate,lecture:cur().titre,file_path:path})});
+    if(!r.ok)throw new Error('base '+r.status);
+    m.textContent='✅ Envoyé ! Merci '+nom+'.';$('prev').classList.add('hide');blob=null;$('ok').checked=false;
+  }catch(e){m.textContent='❌ Envoi impossible ('+e.message+'). Vérifie la connexion et réessaie.'}
+  $('bSave').disabled=false;
+};
+
+/* Espace enseignant */
+let token=null;
+try{token=sessionStorage.getItem('tok')}catch(e){}
+const H=()=>({apikey:SB_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'});
+$('bLog').onclick=async()=>{
+  $('msgL').textContent='Connexion…';
+  try{
+    const r=await fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})});
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.error_description||j.msg||r.status);
+    token=j.access_token;try{sessionStorage.setItem('tok',token)}catch(e){}
+    $('pw').value='';$('msgL').textContent='';ouvrir();
+  }catch(e){$('msgL').textContent='Échec : '+e.message}
+};
+$('bOut').onclick=()=>{token=null;try{sessionStorage.removeItem('tok')}catch(e){}$('espace').classList.add('hide');$('login').classList.remove('hide')};
+$('bRef').onclick=()=>liste();
+function ouvrir(){$('login').classList.add('hide');$('espace').classList.remove('hide');liste()}
+
+async function liste(){
+  const box=$('liste');box.textContent='Chargement…';
+  let all=[];
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/recordings?select=*&order=created_at.desc',{headers:H()});
+    if(r.status===401){$('bOut').click();$('msgL').textContent='Session expirée, reconnectez-vous.';return}
+    all=await r.json();if(!Array.isArray(all))throw new Error('réponse invalide');
+  }catch(e){box.textContent='Erreur de chargement : '+e.message;return}
+  box.innerHTML='';
+  if(!all.length){box.innerHTML='<p class="mut">Aucun enregistrement pour le moment.</p>';return}
+  const par={};all.forEach(r=>(par[r.student]=par[r.student]||[]).push(r));
+  Object.keys(par).sort().forEach(nom=>{
+    const rs=par[nom];const notes=rs.filter(r=>r.rating).map(r=>r.rating);
+    const moy=notes.length?(notes.reduce((a,b)=>a+b,0)/notes.length).toFixed(1)+'/5':'—';
+    const h=document.createElement('h2');h.style.fontSize='16px';
+    h.textContent=nom+' · '+rs.length+' lecture(s) · moyenne '+moy;box.appendChild(h);
+    rs.forEach(r=>{
+      const c=document.createElement('div');c.className='card';
+      const t=document.createElement('div');
+      const b=document.createElement('b');b.textContent=r.lecture||('Sourate '+r.surah);
+      const d=document.createElement('span');d.className='mut';d.textContent=' '+new Date(r.created_at).toLocaleString('fr-FR');
+      t.append(b,d);c.appendChild(t);
+      const play=document.createElement('button');play.textContent='▶ Écouter';play.style.width='100%';
+      play.onclick=async()=>{
+        play.textContent='Chargement…';
+        try{
+          const s=await fetch(SB_URL+'/storage/v1/object/sign/audios/'+r.file_path,{method:'POST',headers:H(),body:JSON.stringify({expiresIn:3600})});
+          const j=await s.json();if(!s.ok)throw new Error(s.status);
+          const a=document.createElement('audio');a.controls=true;a.src=SB_URL+'/storage/v1'+j.signedURL;
+          play.replaceWith(a);a.play().catch(()=>{});
+        }catch(e){play.textContent='Audio indisponible'}
+      };
+      c.appendChild(play);
+      const sl=document.createElement('select');
+      sl.innerHTML='<option value="0">Note…</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'">'+'★'.repeat(n)+'</option>').join('');sl.value=r.rating;
+      const ta=document.createElement('textarea');ta.rows=2;ta.placeholder='Commentaire (tajwid, prononciation, versets à revoir…)';ta.value=r.comment;
+      const row=document.createElement('div');row.className='row';
+      const sv=document.createElement('button');sv.className='pri';sv.textContent='Enregistrer';
+      const dl=document.createElement('button');dl.textContent='Supprimer';
+      sv.onclick=async()=>{
+        const x=await fetch(SB_URL+'/rest/v1/recordings?id=eq.'+r.id,{method:'PATCH',headers:{...H(),Prefer:'return=minimal'},body:JSON.stringify({rating:+sl.value,comment:ta.value})});
+        if(x.ok)liste();else sv.textContent='Erreur';
+      };
+      dl.onclick=async()=>{
+        if(!confirm('Supprimer cet enregistrement ?'))return;
+        await fetch(SB_URL+'/storage/v1/object/audios/'+r.file_path,{method:'DELETE',headers:H()});
+        await fetch(SB_URL+'/rest/v1/recordings?id=eq.'+r.id,{method:'DELETE',headers:H()});
+        liste();
+      };
+      row.append(sv,dl);c.append(sl,ta,row);box.appendChild(c);
+    });
+  });
+}
+function vue(e){$('vE').classList.toggle('hide',!e);$('vT').classList.toggle('hide',e);
+  $('tE').classList.toggle('on',e);$('tT').classList.toggle('on',!e);
+  if(!e&&token)ouvrir()}
+$('tE').onclick=()=>vue(true);$('tT').onclick=()=>vue(false);
+</script>
+</body>
+</html>
